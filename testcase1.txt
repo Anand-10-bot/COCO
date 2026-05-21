@@ -1,0 +1,301 @@
+%Test Case 7: Syntactically correct testcase
+%This program simulates a simple bank account management system.
+%It demonstrates: record types, union types, definetype (aliases),
+%nested field access with dot operator, multiple functions,
+%input/output parameters, while loops, if-then-else, if-then,
+%boolean expressions with &&&, @@@, and ~,
+%all relational operators, global variables, read/write,
+%function calls with and without output parameters,
+%arithmetic with +, -, *, /, return with multiple values.
+
+%------------------------------------------------------------
+% _computeInterest
+% Inputs : principal (c3), rate (c4), time (c5)
+% Outputs: interest earned (d3), new balance (d4)
+%------------------------------------------------------------
+_computeInterest input parameter list [real c3, real c4, real c5]
+output parameter list [real d3, real d4];
+	type real : b2b3;
+	type real : c3bd;
+
+	b2b3 <--- 0.00;
+	c3bd <--- 0.00;
+
+	b2b3 <--- c3 * c4 * c5 / 100;
+	c3bd <--- c3 + b2b3;
+
+	if ((b2b3 > 0.00) &&& (c3bd >= c3))
+	then
+		d3 <--- b2b3;
+		d4 <--- c3bd;
+	else
+		d3 <--- 0.00;
+		d4 <--- c3;
+	endif
+
+	return [d3, d4];
+end
+
+%------------------------------------------------------------
+% _validateTransaction
+% Inputs : balance (c3), withdrawal amount (c4)
+% Output : 1 if valid, 0 if invalid (d3)
+%------------------------------------------------------------
+_validateTransaction input parameter list [real c3, real c4]
+output parameter list [int d3];
+	type int  : b2b3;
+	type real : c3bd;
+
+	b2b3 <--- 0;
+	c3bd <--- 0.00;
+	c3bd <--- c3 - c4;
+
+	if ((c3bd >= 0.00) &&& (c4 > 0.00))
+	then
+		b2b3 <--- 1;
+	else
+		b2b3 <--- 0;
+		write(c3);
+		write(c4);
+	endif
+
+	d3 <--- b2b3;
+	return [d3];
+end
+
+%------------------------------------------------------------
+% _computeStats
+% Inputs : three real values c3, c4, c5
+% Outputs: sum (d3), average (d4)
+%------------------------------------------------------------
+_computeStats input parameter list [real c3, real c4, real c5]
+output parameter list [real d3, real d4];
+	type real : b2b3;
+	type real : c3bd;
+	type real : b3b2;
+	type int  : b5b5;
+
+	b2b3 <--- 0.00;
+	c3bd <--- 0.00;
+	b3b2 <--- 0.00;
+	b5b5 <--- 1;
+
+	b2b3 <--- c3 + c4 + c5;
+	c3bd <--- b2b3 / 3;
+
+	% find maximum of three values
+	if (c3 >= c4)
+	then
+		if (c3 >= c5)
+		then
+			b3b2 <--- c3;
+		else
+			b3b2 <--- c5;
+		endif
+	else
+		if (c4 >= c5)
+		then
+			b3b2 <--- c4;
+		else
+			b3b2 <--- c5;
+		endif
+	endif
+
+	% print each value through loop
+	while (b5b5 <= 3)
+		if ((b5b5 == 1) &&& (c3 > 0.00))
+		then
+			write(c3);
+		else
+			write(c4);
+		endif
+		b5b5 <--- b5b5 + 1;
+	endwhile
+
+	d3 <--- b2b3;
+	d4 <--- c3bd;
+	return [d3, d4];
+end
+
+%------------------------------------------------------------
+% _applyPenalty
+% Inputs : overdrawn amount (c3), penalty rate percent (c4)
+% Output : penalty value (d3)
+%------------------------------------------------------------
+_applyPenalty input parameter list [real c3, real c4]
+output parameter list [real d3];
+	type real : b2b3;
+	type real : c3bd;
+	type int  : b5;
+
+	b2b3 <--- 0.00;
+	c3bd <--- 0.00;
+	b5   <--- 0;
+
+	if ((~(c3 == 0.00)) &&& (c4 > 0.00))
+	then
+		b2b3 <--- c3 * c4 / 100;
+		c3bd <--- c3 + b2b3;
+		write(b2b3);
+		write(c3bd);
+	else
+		b2b3 <--- 0.00;
+	endif
+
+	if ((b2b3 > 10.00) @@@ (c3 > 100.00))
+	then
+		b5 <--- 1;
+		write(b5);
+	else
+		b5 <--- 0;
+	endif
+
+	d3 <--- b2b3;
+	return [d3];
+end
+
+%------------------------------------------------------------
+% _main
+%------------------------------------------------------------
+_main
+	% --- type definitions ---
+	record #account
+		type real : balance;
+		type real : interest;
+		type int  : txncount;
+	endrecord
+
+	record #transaction
+		type real : amount;
+		type int  : txntype;
+		type real : fee;
+	endrecord
+
+	union #txnunion
+		type real : deposit;
+		type real : withdrawal;
+		type int  : transfercode;
+	endunion
+
+	definetype record #account as #bankaccount
+	definetype record #transaction as #txnrecord
+	definetype union #txnunion as #txnevent
+
+	record #accountpair
+		type #bankaccount : primary;
+		type #bankaccount : secondary;
+	endrecord
+
+	% --- declarations ---
+	type record #account      : d4;
+	type record #account      : b5c6;
+	type record #transaction  : b2b34;
+	type record #accountpair  : c3b2;
+	type real : c3;
+	type real : c4;
+	type real : c5;
+	type real : d3cd6;
+	type real : b3bd;
+	type real : c3bd;
+	type real : b2bcd;
+	type int  : b5;
+	type int  : d5cb34567;
+	type int  : b3b444 : global;
+
+	% --- initialise ---
+	b5            <--- 1;
+	b3b444        <--- 0;
+	d5cb34567     <--- 5;
+	d4.balance    <--- 0.00;
+	d4.interest   <--- 0.00;
+	d4.txncount   <--- 0;
+	b5c6.balance  <--- 0.00;
+	b5c6.interest <--- 0.00;
+	b5c6.txncount <--- 0;
+
+	% --- read initial data ---
+	read(d4.balance);
+	read(b5c6.balance);
+	read(c3);
+	read(c4);
+
+	% --- compute interest for primary account ---
+	% copy field to plain var before passing to function
+	c5    <--- d4.balance;
+	[d3cd6, b3bd] <--- call _computeInterest with parameters [c5, c3, c4];
+	d4.interest <--- d3cd6;
+	d4.balance  <--- b3bd;
+	write(d4.interest);
+	write(d4.balance);
+
+	% --- compute interest for secondary account ---
+	c5    <--- b5c6.balance;
+	[d3cd6, b3bd] <--- call _computeInterest with parameters [c5, c3, c4];
+	b5c6.interest <--- d3cd6;
+	b5c6.balance  <--- b3bd;
+	write(b5c6.interest);
+	write(b5c6.balance);
+
+	% --- single transaction test ---
+	read(b2b34.amount);
+	b2b34.txntype <--- 1;
+	b2b34.fee     <--- 2.50;
+
+	% copy fields to plain vars for function call
+	c5    <--- d4.balance;
+	c3bd  <--- b2b34.amount;
+	[b5] <--- call _validateTransaction with parameters [c5, c3bd];
+
+	if ((b5 == 1) &&& (b2b34.amount > 0.00))
+	then
+		d4.balance  <--- d4.balance - b2b34.amount;
+		d4.txncount <--- d4.txncount + 1;
+		write(d4.balance);
+		write(d4.txncount);
+	else
+		c5   <--- b2b34.amount;
+		c3bd <--- b2b34.fee;
+		[c3bd] <--- call _applyPenalty with parameters [c5, c3bd];
+		write(c3bd);
+	endif
+
+	% --- process multiple transactions via loop ---
+	b5 <--- 1;
+	while (b5 <= d5cb34567)
+		read(b2b34.amount);
+		c5   <--- b5c6.balance;
+		c3bd <--- b2b34.amount;
+		[b5] <--- call _validateTransaction with parameters [c5, c3bd];
+
+		if ((b5 == 1) &&& (~(b2b34.amount == 0.00)))
+		then
+			b5c6.balance  <--- b5c6.balance - b2b34.amount;
+			b5c6.txncount <--- b5c6.txncount + 1;
+		else
+			b3b444 <--- b3b444 + 1;
+		endif
+
+		b5 <--- b5 + 1;
+	endwhile
+
+	% --- compute final statistics ---
+	c3   <--- d4.balance;
+	c4   <--- b5c6.balance;
+	[d3cd6, b3bd] <--- call _computeStats with parameters [c3, c4, c5];
+	write(d3cd6);
+	write(b3bd);
+
+	% --- copy totals into accountpair nested record ---
+	c3b2.primary.balance   <--- d4.balance;
+	c3b2.secondary.balance <--- b5c6.balance;
+	write(c3b2.primary.balance);
+	write(c3b2.secondary.balance);
+	write(c3b2.primary.txncount);
+
+	% --- write final summary ---
+	write(b3b444);
+	write(d4.txncount);
+	write(b5c6.txncount);
+
+	return;
+end

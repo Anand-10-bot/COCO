@@ -1,0 +1,315 @@
+%Test Case 8: Syntactically correct testcase
+%This program implements a student grade management system.
+%It demonstrates: multiple record definitions, union types,
+%definetype with both record and union, deeply nested dot access,
+%multiple functions each with different parameter combinations,
+%nested while loops, nested if-then-else, all boolean operators
+%(&&&, @@@, ~), all six relational operators, global variables,
+%function call without output parameters, arithmetic expressions
+%with precedence (+,-,*,/), return with and without values.
+
+%------------------------------------------------------------
+% _readSubjectMarks
+% Reads marks for one subject, validates range [0,100].
+% Returns the validated mark.
+%------------------------------------------------------------
+_readSubjectMarks input parameter list [int b7]
+output parameter list [real d3];
+	type real : c3bd;
+	type real : b2bcd;
+	type int  : b5;
+
+	c3bd  <--- 0.00;
+	b2bcd <--- 0.00;
+	b5    <--- 0;
+
+	read(c3bd);
+
+	% validate: mark must be between 0.00 and 100.00
+	if ((c3bd >= 0.00) &&& (c3bd <= 100.00))
+	then
+		d3 <--- c3bd;
+		b5 <--- 1;
+	else
+		d3   <--- 0.00;
+		b5   <--- 0;
+		write(b5);
+	endif
+
+	write(d3);
+	return [d3];
+end
+
+%------------------------------------------------------------
+% _computeGrade
+% Given total marks (out of 500), computes grade points.
+% Returns grade point (d3) and pass/fail flag (d4: 1=pass).
+%------------------------------------------------------------
+_computeGrade input parameter list [real c3]
+output parameter list [real d3, int d4];
+	type real : b2b3;
+	type real : c3bd;
+	type int  : b5;
+
+	b2b3 <--- 0.00;
+	c3bd <--- 0.00;
+	b5   <--- 0;
+
+	% percentage out of 500
+	b2b3 <--- c3 * 100 / 500;
+
+	if (b2b3 >= 90.00)
+	then
+		d3 <--- 10.00;
+		b5 <--- 1;
+	else
+		if (b2b3 >= 80.00)
+		then
+			d3 <--- 9.00;
+			b5 <--- 1;
+		else
+			if (b2b3 >= 70.00)
+			then
+				d3 <--- 8.00;
+				b5 <--- 1;
+			else
+				if (b2b3 >= 60.00)
+				then
+					d3 <--- 7.00;
+					b5 <--- 1;
+				else
+					if (b2b3 >= 50.00)
+					then
+						d3 <--- 6.00;
+						b5 <--- 1;
+					else
+						d3 <--- 0.00;
+						b5 <--- 0;
+					endif
+				endif
+			endif
+		endif
+	endif
+
+	d4 <--- b5;
+	write(d3);
+	write(d4);
+	return [d3, d4];
+end
+
+%------------------------------------------------------------
+% _computeClassAverage
+% Given sum of all totals and count of students,
+% returns class average.
+%------------------------------------------------------------
+_computeClassAverage input parameter list [real c3, int c4]
+output parameter list [real d3];
+	type real : b2b3;
+
+	b2b3 <--- 0.00;
+
+	if ((c4 > 0) &&& (c3 > 0.00))
+	then
+		b2b3 <--- c3 / c4;
+	else
+		b2b3 <--- 0.00;
+		write(c3);
+	endif
+
+	d3 <--- b2b3;
+	return [d3];
+end
+
+%------------------------------------------------------------
+% _printToppers
+% Given class average (c3) and a student total (c4),
+% prints the student total if above average.
+% No return value.
+%------------------------------------------------------------
+_printToppers input parameter list [real c3, real c4];
+	type real : b2b3;
+	type int  : b5;
+
+	b2b3 <--- 0.00;
+	b5   <--- 0;
+
+	if ((c4 > c3) &&& (~(c4 == c3)))
+	then
+		write(c4);
+		b5 <--- 1;
+	else
+		b5 <--- 0;
+		if ((c4 == c3) @@@ (c4 > 0.00))
+		then
+			write(c4);
+		else
+			write(b5);
+		endif
+	endif
+
+	return;
+end
+
+%------------------------------------------------------------
+% _main
+%------------------------------------------------------------
+_main
+	% --- type definitions ---
+	record #marks
+		type real : maths;
+		type real : physics;
+		type real : chemistry;
+		type real : english;
+		type real : computer;
+	endrecord
+
+	record #student
+		type int  : rollno;
+		type real : total;
+		type real : gradepoint;
+	endrecord
+
+	union #resultunion
+		type real : passmark;
+		type real : failmark;
+		type int  : status;
+	endunion
+
+	definetype record #marks as #subjectmarks
+	definetype record #student as #studentinfo
+	definetype union #resultunion as #result
+
+	record #classtotal
+		type real : sumoftotals;
+		type real : classaverage;
+		type int  : passcount;
+		type int  : failcount;
+	endrecord
+
+	% --- declarations ---
+	type record #marks       : d4;
+	type record #student     : b5c6;
+	type record #classtotal  : b2b34;
+	type real : c3;
+	type real : c4;
+	type real : c5;
+	type real : d3cd6;
+	type real : b3bd;
+	type real : c3bd;
+	type int  : b5;
+	type int  : d5cb34567;
+	type int  : b3b444;
+	type int  : b2bcd : global;
+
+	% --- initialise class totals ---
+	b2bcd             <--- 0;
+	b2b34.sumoftotals <--- 0.00;
+	b2b34.classaverage <--- 0.00;
+	b2b34.passcount   <--- 0;
+	b2b34.failcount   <--- 0;
+
+	% --- read number of students ---
+	read(d5cb34567);
+
+	b5 <--- 1;
+	while (b5 <= d5cb34567)
+
+		% --- read roll number ---
+		read(b5c6.rollno);
+
+		% --- read marks for all five subjects ---
+		b3bd <--- b5c6.rollno;
+		[d3cd6] <--- call _readSubjectMarks with parameters [b3bd];
+		d4.maths <--- d3cd6;
+
+		[d3cd6] <--- call _readSubjectMarks with parameters [b3bd];
+		d4.physics <--- d3cd6;
+
+		[d3cd6] <--- call _readSubjectMarks with parameters [b3bd];
+		d4.chemistry <--- d3cd6;
+
+		[d3cd6] <--- call _readSubjectMarks with parameters [b3bd];
+		d4.english <--- d3cd6;
+
+		[d3cd6] <--- call _readSubjectMarks with parameters [b3bd];
+		d4.computer <--- d3cd6;
+
+		% --- compute total ---
+		b5c6.total <--- d4.maths + d4.physics + d4.chemistry + d4.english + d4.computer;
+
+		% --- compute grade ---
+		c3 <--- b5c6.total;
+		[d3cd6, b3b444] <--- call _computeGrade with parameters [c3];
+		b5c6.gradepoint <--- d3cd6;
+
+		% --- update class totals ---
+		b2b34.sumoftotals <--- b2b34.sumoftotals + b5c6.total;
+
+		if (b3b444 == 1)
+		then
+			b2b34.passcount <--- b2b34.passcount + 1;
+			b2bcd <--- b2bcd + 1;
+		else
+			b2b34.failcount <--- b2b34.failcount + 1;
+		endif
+
+		% --- write student result ---
+		write(b5c6.rollno);
+		write(b5c6.total);
+		write(b5c6.gradepoint);
+
+		b5 <--- b5 + 1;
+	endwhile
+
+	% --- compute class average ---
+	c3 <--- b2b34.sumoftotals;
+	[d3cd6] <--- call _computeClassAverage with parameters [c3, d5cb34567];
+	b2b34.classaverage <--- d3cd6;
+	write(b2b34.classaverage);
+
+	% --- find and print toppers (second pass simulation) ---
+	read(c4);
+	c3 <--- b2b34.classaverage;
+	call _printToppers with parameters [c3, c4];
+
+	% --- final summary ---
+	write(b2b34.passcount);
+	write(b2b34.failcount);
+	write(b2bcd);
+
+	% --- boolean expression showcase ---
+	c5 <--- b2b34.classaverage - 50.00;
+
+	if ((c5 >= 0.00) &&& (b2b34.passcount > 0))
+	then
+		write(b2b34.passcount);
+	else
+		if ((b2b34.failcount > 0) @@@ (~(b2b34.passcount == 0)))
+		then
+			write(b2b34.failcount);
+		else
+			write(c5);
+		endif
+	endif
+
+	% --- nested while loop for grade distribution ---
+	b5     <--- 0;
+	b3b444 <--- 10;
+	while (b3b444 >= 6)
+		b5 <--- 0;
+		while (b5 < d5cb34567)
+			c3 <--- b3b444;
+			c4 <--- b3b444 - 1;
+			if ((c3 != c4) &&& (c3 > 0.00))
+			then
+				write(c3);
+			else
+				write(c4);
+			endif
+			b5 <--- b5 + 1;
+		endwhile
+		b3b444 <--- b3b444 - 1;
+	endwhile
+
+	return;
+end
